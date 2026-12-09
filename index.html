@@ -4,40 +4,37 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="GALACHE: heráldica, antepasados y galería familiar.">
+  <meta name="theme-color" content="#092341">
   <title>GALACHE</title>
   <style>
     :root{
       --ink:#25342e; --muted:#69766f; --paper:#f8f7f2; --green:#345d49;
-      --gold:#b99a5b; --line:#e4e0d4; --white:#fff; --navy:#102d50;
+      --gold:#b99a5b; --line:#e4e0d4; --white:#fff; --navy:#092341;
     }
     *{box-sizing:border-box}
     html{scroll-behavior:smooth}
     body{margin:0;min-width:320px;background:var(--paper);color:var(--ink);font-family:Georgia,"Times New Roman",serif;overflow-x:hidden}
     a{color:inherit}
+
+    /* Portada: la imagen ya contiene el apellido y la franja azul superior.
+       El menú se coloca encima de esa franja, sin añadir otra barra. */
     .cover{
-      width:100%;height:100vh;height:100svh;min-height:560px;
-      display:grid;grid-template-rows:78px minmax(0,1fr);
-      overflow:hidden;background:#dce4e5;
+      position:relative;width:100%;height:100vh;height:100svh;min-height:480px;
+      overflow:hidden;background:#092341;
     }
-    .cover-stage{
-      min-height:0;display:flex;align-items:center;justify-content:center;
-      text-align:center;padding:24px 20px 34px;
-      background:#dce4e5 url("portada.jpg") center center/cover no-repeat;
+    .cover-image{
+      position:absolute;inset:0;width:100%;height:100%;
+      display:block;object-fit:fill;
     }
     .topbar{
-      width:100%;min-height:78px;display:flex;align-items:center;justify-content:center;
-      padding:14px 24px;background:rgba(9,35,65,.97);
-      border-top:3px solid var(--gold);border-bottom:2px solid var(--gold);
-      box-shadow:0 4px 18px rgba(0,0,0,.18);
+      position:absolute;z-index:2;top:0;left:0;width:100%;height:9.7%;
+      display:flex;align-items:center;justify-content:center;
+      padding:8px 20px;background:transparent;border:0;
     }
     nav{display:flex;justify-content:center;align-items:center;gap:clamp(28px,6vw,82px);font-family:Arial,sans-serif}
-    nav a{color:#fff;text-decoration:none;font-size:.95rem;letter-spacing:.07em;padding:8px 2px;transition:color .2s}
-    nav a:hover,nav a:focus{color:#e4c985}
-    h1{
-      margin:0;color:#102d50;font-size:clamp(3.8rem,10vw,8.5rem);line-height:1;
-      letter-spacing:.075em;font-weight:700;
-      text-shadow:0 2px 0 #e7d29c,0 5px 16px rgba(255,255,255,.72);
-    }
+    nav a{color:#fff;text-decoration:none;font-size:.95rem;letter-spacing:.07em;padding:10px 4px;text-shadow:0 1px 4px rgba(0,0,0,.45);transition:color .2s}
+    nav a:hover,nav a:focus{color:#f2d78e;outline-offset:4px}
+
     .wrap{width:min(1120px,calc(100% - 40px));margin:auto}
     .section{padding:58px 0;border-top:1px solid var(--line)}
     .eyebrow{font-family:Arial,sans-serif;text-transform:uppercase;letter-spacing:.22em;color:var(--gold);font-size:.72rem}
@@ -55,21 +52,25 @@
     .gallery-links a{background:#eeeae0;padding:23px;text-decoration:none;text-align:center;font-size:1.15rem}
     .gallery-links a:hover{background:#e8e1d1}
     footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;font-family:Arial,sans-serif;color:var(--muted);font-size:.8rem}
+
     @media(max-width:720px){
-      .cover{min-height:520px;grid-template-rows:66px minmax(0,1fr)}
-      .cover-stage{background-position:center center;padding:20px 10px 28px}
-      .topbar{min-height:66px;padding:10px 8px}
+      .cover{min-height:360px}
+      /* En móvil se muestra la composición entera; puede quedar una banda
+         de fondo arriba/abajo antes que recortar los lugares de la portada. */
+      .cover-image{object-fit:contain;background:#092341}
+      .topbar{height:9.7%;padding:4px 5px}
       nav{width:100%;gap:0;justify-content:space-around}
-      nav a{font-size:.78rem;letter-spacing:.02em;padding:10px 5px}
-      h1{font-size:clamp(3rem,13vw,5.2rem);letter-spacing:.045em}
+      nav a{font-size:clamp(.68rem,2.7vw,.82rem);letter-spacing:0;padding:8px 3px}
       .wrap{width:min(100% - 28px,560px)}
       .cards,.gallery-links{grid-template-columns:1fr}
       .card{min-height:190px}
+      .section{padding:42px 0}
     }
   </style>
 </head>
 <body>
   <section class="cover" aria-label="Portada GALACHE">
+    <img class="cover-image" src="portada.jpg" alt="Collage de Estepona, Cañete la Real, Genalguacil, Ronda y Málaga con el apellido GALACHE">
     <header class="topbar">
       <nav aria-label="Navegación principal">
         <a href="#heraldica">Heráldica</a>
@@ -77,8 +78,8 @@
         <a href="#galeria">Galería</a>
       </nav>
     </header>
-    <div class="cover-stage"><h1>GALACHE</h1></div>
   </section>
+
   <main>
     <section class="section" id="heraldica"><div class="wrap">
       <div class="section-head"><div class="eyebrow">Nuestros símbolos</div><h2>Heráldica</h2><p>El escudo y la historia de nuestro apellido.</p></div>
@@ -88,6 +89,7 @@
         <a class="card" href="#heraldica"><div><div class="symbol">⌂</div><h3>Herencia familiar</h3><p>Documentos, símbolos y relatos relacionados con nuestra herencia.</p></div><div class="arrow">Ver contenidos →</div></a>
       </div>
     </div></section>
+
     <section class="section" id="antepasados"><div class="wrap">
       <div class="section-head"><div class="eyebrow">Nuestras raíces</div><h2>Antepasados</h2><p>La memoria de las generaciones que nos precedieron.</p></div>
       <div class="cards">
@@ -96,6 +98,7 @@
         <a class="card" href="https://galache559.github.io/Antepasados/"><div><div class="symbol">⌖</div><h3>Investigación familiar</h3><p>Seguiremos incorporando los hallazgos conforme se documenten.</p></div><div class="arrow">Continuar la búsqueda →</div></a>
       </div>
     </div></section>
+
     <section class="section" id="galeria"><div class="wrap">
       <div class="section-head"><div class="eyebrow">Imágenes y recuerdos</div><h2>Galería</h2><p>Personas, lugares y trabajos que forman parte de nuestra vida.</p></div>
       <div class="gallery-links"><a href="#mi-vida">Mi Vida</a><a href="#mi-familia">Mi Familia</a><a href="#manualidades">Mis Manualidades</a></div>
