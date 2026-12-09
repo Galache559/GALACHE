@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="GALACHE: heráldica, antepasados y galería familiar.">
+  <title>GALACHE</title>
+  <style>
+    :root{
+      --ink:#25342e; --muted:#69766f; --paper:#f8f7f2; --green:#345d49;
+      --gold:#b99a5b; --line:#e4e0d4; --white:#fff;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,"Times New Roman",serif}
+    a{color:inherit}
+    .wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+    header{padding:38px 0 0;text-align:center}
+    .crest{width:116px;height:132px;margin:0 auto 15px;display:block}
+    h1{font-size:clamp(2.6rem,6vw,4.4rem);letter-spacing:.13em;font-weight:500;margin:0;color:var(--green)}
+    .subtitle{font-family:Arial,sans-serif;text-transform:uppercase;letter-spacing:.23em;font-size:.72rem;color:var(--muted);margin:12px 0 28px}
+    nav{display:flex;justify-content:center;gap:clamp(20px,5vw,62px);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:17px 10px;font-family:Arial,sans-serif}
+    nav a{text-decoration:none;font-size:.9rem;letter-spacing:.04em}
+    nav a:hover{color:var(--gold)}
+    .hero{padding:76px 0 68px;text-align:center}
+    .eyebrow{font-family:Arial,sans-serif;text-transform:uppercase;letter-spacing:.22em;color:var(--gold);font-size:.72rem}
+    .hero h2{font-size:clamp(2rem,4vw,3.2rem);font-weight:400;line-height:1.2;max-width:760px;margin:18px auto}
+    .hero p{font-family:Arial,sans-serif;color:var(--muted);line-height:1.8;max-width:640px;margin:0 auto}
+    .section{padding:58px 0;border-top:1px solid var(--line)}
+    .section-head{text-align:center;margin-bottom:32px}
+    .section-head h2{font-size:2rem;font-weight:400;margin:8px 0}
+    .section-head p{font-family:Arial,sans-serif;color:var(--muted);font-size:.92rem}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .card{background:var(--white);border:1px solid var(--line);text-decoration:none;min-height:230px;padding:30px 26px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .2s,border-color .2s}
+    .card:hover{transform:translateY(-4px);border-color:var(--gold)}
+    .symbol{font-size:2rem;color:var(--gold)}
+    .card h3{font-size:1.45rem;font-weight:400;margin:24px 0 9px}
+    .card p{font-family:Arial,sans-serif;color:var(--muted);font-size:.9rem;line-height:1.6;margin:0}
+    .arrow{font-family:Arial,sans-serif;color:var(--green);font-size:.82rem;margin-top:24px}
+    .gallery-links{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .gallery-links a{background:#eeeae0;padding:23px;text-decoration:none;text-align:center;font-size:1.15rem}
+    .gallery-links a:hover{background:#e8e1d1}
+    footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;font-family:Arial,sans-serif;color:var(--muted);font-size:.8rem}
+    @media(max-width:720px){
+      .wrap{width:min(100% - 28px,560px)}
+      header{padding-top:26px}
+      .crest{width:94px;height:108px}
+      nav{gap:0;justify-content:space-around;padding:15px 2px}
+      nav a{font-size:.78rem}
+      .hero{padding:54px 0}
+      .cards,.gallery-links{grid-template-columns:1fr}
+      .card{min-height:190px}
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <!-- Emblema provisional: sustituiremos este dibujo por el escudo familiar limpio, sin pergamino. -->
+    <svg class="crest" viewBox="0 0 120 138" role="img" aria-label="Emblema provisional de GALACHE">
+      <path d="M12 12H108V76Q108 111 60 130Q12 111 12 76Z" fill="#fff" stroke="#b99a5b" stroke-width="2.5"/>
+      <path d="M20 20H100V75Q100 103 60 121Q20 103 20 75Z" fill="#f3f0e5" stroke="#345d49" stroke-width="1.5"/>
+      <path d="M20 78Q40 67 60 78T100 78V75Q100 103 60 121Q20 103 20 75Z" fill="#78916e"/>
+      <g fill="#e7dfc7" stroke="#345d49" stroke-width="1.7">
+        <path d="M31 49V32H48V49Z M28 32L39.5 22L51 32Z"/>
+        <path d="M51 49V27H69V49Z M48 27L60 16L72 27Z"/>
+        <path d="M72 49V32H89V49Z M69 32L80.5 22L92 32Z"/>
+      </g>
+      <path d="M29 51H91V57H29Z" fill="#345d49"/>
+      <path d="M37 9Q60 -2 83 9L75 15H45Z" fill="#b99a5b"/>
+      <path d="M42 8Q28 0 24 7Q34 7 42 13 M78 8Q92 0 96 7Q86 7 78 13" fill="#345d49"/>
+    </svg>
+    <h1>GALACHE</h1>
+    <div class="subtitle">Historia · Familia · Raíces</div>
+    <nav aria-label="Navegación principal">
+      <a href="#heraldica">Heráldica</a>
+      <a href="#antepasados">Antepasados</a>
+      <a href="#galeria">Galería</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <div class="eyebrow">Bienvenidos</div>
+      <h2>Una historia familiar que merece ser conservada</h2>
+      <p>Un espacio para reunir nuestras raíces, recordar a quienes nos precedieron y compartir los lugares, las personas y los trabajos que forman parte de nuestra historia.</p>
+    </section>
+
+    <section class="section" id="heraldica">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Nuestros símbolos</div>
+          <h2>Heráldica</h2>
+          <p>El escudo y la historia de nuestro apellido.</p>
+        </div>
+        <div class="cards">
+          <a class="card" href="#heraldica">
+            <div><div class="symbol">♜</div><h3>El escudo Galache</h3><p>Un lugar para presentar el escudo familiar, sus elementos y su significado.</p></div>
+            <div class="arrow">Conocer el escudo →</div>
+          </a>
+          <a class="card" href="#heraldica">
+            <div><div class="symbol">✦</div><h3>El apellido</h3><p>Información y referencias sobre el origen y la historia del apellido.</p></div>
+            <div class="arrow">Descubrir la historia →</div>
+          </a>
+          <a class="card" href="#heraldica">
+            <div><div class="symbol">⌂</div><h3>Herencia familiar</h3><p>Documentos, símbolos y relatos relacionados con nuestra herencia.</p></div>
+            <div class="arrow">Ver contenidos →</div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="antepasados">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Nuestras raíces</div>
+          <h2>Antepasados</h2>
+          <p>La memoria de las generaciones que nos precedieron.</p>
+        </div>
+        <div class="cards">
+          <a class="card" href="https://galache559.github.io/Antepasados/">
+            <div><div class="symbol">⌘</div><h3>Árbol genealógico</h3><p>Consulta el proyecto genealógico GALACHE que ya está en funcionamiento.</p></div>
+            <div class="arrow">Entrar en Antepasados →</div>
+          </a>
+          <a class="card" href="https://galache559.github.io/Antepasados/">
+            <div><div class="symbol">▤</div><h3>Documentos y registros</h3><p>Acceso al espacio actual de investigación y documentación familiar.</p></div>
+            <div class="arrow">Consultar registros →</div>
+          </a>
+          <a class="card" href="https://galache559.github.io/Antepasados/">
+            <div><div class="symbol">⌖</div><h3>Investigación familiar</h3><p>Seguiremos incorporando los hallazgos conforme se documenten.</p></div>
+            <div class="arrow">Continuar la búsqueda →</div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="galeria">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Imágenes y recuerdos</div>
+          <h2>Galería</h2>
+          <p>Personas, lugares y trabajos que forman parte de nuestra vida.</p>
+        </div>
+        <div class="gallery-links">
+          <a href="#mi-vida">Mi Vida</a>
+          <a href="#mi-familia">Mi Familia</a>
+          <a href="#manualidades">Mis Manualidades</a>
+        </div>
+        <div class="cards" style="margin-top:18px">
+          <div class="card" id="mi-vida"><div><div class="symbol">◉</div><h3>Mi Vida</h3><p>Fotografías y vídeos de lugares importantes y momentos vividos.</p></div></div>
+          <div class="card" id="mi-familia"><div><div class="symbol">♡</div><h3>Mi Familia</h3><p>Imágenes de familiares acompañadas de sus historias y recuerdos.</p></div></div>
+          <div class="card" id="manualidades"><div><div class="symbol">✧</div><h3>Mis Manualidades</h3><p>Trabajos terminados, como el Faro Galache, el pacharán y futuras creaciones.</p></div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">GALACHE · Un legado de historia y recuerdos</div>
+  </footer>
+</body>
+</html>
