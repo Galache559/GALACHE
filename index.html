@@ -12,33 +12,28 @@
     }
     *{box-sizing:border-box}
     html{scroll-behavior:smooth}
-    body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,"Times New Roman",serif}
+    body{margin:0;min-width:320px;background:var(--paper);color:var(--ink);font-family:Georgia,"Times New Roman",serif;overflow-x:hidden}
     a{color:inherit}
     .cover{
-      min-height: min(900px, 100vh);
-      min-height: max(680px, 100svh);
-      position:relative; display:flex; flex-direction:column;
-      background:linear-gradient(180deg,rgba(8,28,51,.10),rgba(8,28,51,.02) 28%,rgba(255,255,255,.02)),
-                 url("portada.jpg") center center/cover no-repeat;
+      width:100%;height:100vh;height:100svh;min-height:560px;
+      position:relative;display:flex;flex-direction:column;overflow:hidden;
+      background:#dce4e5 url("portada.jpg") center center/cover no-repeat;
       isolation:isolate;
     }
     .topbar{
-      width:100%; min-height:78px; display:flex; align-items:center; justify-content:center;
-      padding:14px 24px; background:rgba(9,35,65,.97);
-      border-top:3px solid var(--gold); border-bottom:2px solid var(--gold);
+      flex:0 0 auto;width:100%;min-height:78px;display:flex;align-items:center;justify-content:center;
+      padding:14px 24px;background:rgba(9,35,65,.97);
+      border-top:3px solid var(--gold);border-bottom:2px solid var(--gold);
       box-shadow:0 4px 18px rgba(0,0,0,.18);
     }
     nav{display:flex;justify-content:center;align-items:center;gap:clamp(28px,6vw,82px);font-family:Arial,sans-serif}
     nav a{color:#fff;text-decoration:none;font-size:.95rem;letter-spacing:.07em;padding:8px 2px;transition:color .2s}
     nav a:hover,nav a:focus{color:#e4c985}
-    .cover-title{
-      flex:1; display:flex; align-items:center; justify-content:center; text-align:center;
-      padding:40px 20px 70px;
-    }
+    .cover-title{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px 20px 34px}
     h1{
-      margin:0; color:#102d50; font-size:clamp(3.8rem,10vw,8.5rem);
-      line-height:1; letter-spacing:.075em; font-weight:700;
-      text-shadow:0 2px 0 #e7d29c, 0 5px 16px rgba(255,255,255,.72);
+      margin:0;color:#102d50;font-size:clamp(3.8rem,10vw,8.5rem);line-height:1;
+      letter-spacing:.075em;font-weight:700;
+      text-shadow:0 2px 0 #e7d29c,0 5px 16px rgba(255,255,255,.72);
     }
     .wrap{width:min(1120px,calc(100% - 40px));margin:auto}
     .section{padding:58px 0;border-top:1px solid var(--line)}
@@ -58,12 +53,12 @@
     .gallery-links a:hover{background:#e8e1d1}
     footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;font-family:Arial,sans-serif;color:var(--muted);font-size:.8rem}
     @media(max-width:720px){
-      .cover{min-height: min(760px, 100svh); background-position:center center}
+      .cover{min-height:520px;background-position:center center}
       .topbar{min-height:66px;padding:10px 8px}
       nav{width:100%;gap:0;justify-content:space-around}
       nav a{font-size:.78rem;letter-spacing:.02em;padding:10px 5px}
-      .cover-title{padding:30px 12px 50px}
-      h1{font-size:clamp(3.1rem,13vw,5.2rem);letter-spacing:.045em}
+      .cover-title{padding:20px 10px 28px}
+      h1{font-size:clamp(3rem,13vw,5.2rem);letter-spacing:.045em}
       .wrap{width:min(100% - 28px,560px)}
       .cards,.gallery-links{grid-template-columns:1fr}
       .card{min-height:190px}
@@ -79,83 +74,35 @@
         <a href="#galeria">Galería</a>
       </nav>
     </header>
-    <div class="cover-title">
-      <h1>GALACHE</h1>
-    </div>
+    <div class="cover-title"><h1>GALACHE</h1></div>
   </section>
-
   <main>
-    <section class="section" id="heraldica">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="eyebrow">Nuestros símbolos</div>
-          <h2>Heráldica</h2>
-          <p>El escudo y la historia de nuestro apellido.</p>
-        </div>
-        <div class="cards">
-          <a class="card" href="#heraldica">
-            <div><div class="symbol">♜</div><h3>El escudo Galache</h3><p>Un lugar para presentar el escudo familiar, sus elementos y su significado.</p></div>
-            <div class="arrow">Conocer el escudo →</div>
-          </a>
-          <a class="card" href="#heraldica">
-            <div><div class="symbol">✦</div><h3>El apellido</h3><p>Información y referencias sobre el origen y la historia del apellido.</p></div>
-            <div class="arrow">Descubrir la historia →</div>
-          </a>
-          <a class="card" href="#heraldica">
-            <div><div class="symbol">⌂</div><h3>Herencia familiar</h3><p>Documentos, símbolos y relatos relacionados con nuestra herencia.</p></div>
-            <div class="arrow">Ver contenidos →</div>
-          </a>
-        </div>
+    <section class="section" id="heraldica"><div class="wrap">
+      <div class="section-head"><div class="eyebrow">Nuestros símbolos</div><h2>Heráldica</h2><p>El escudo y la historia de nuestro apellido.</p></div>
+      <div class="cards">
+        <a class="card" href="#heraldica"><div><div class="symbol">♜</div><h3>El escudo Galache</h3><p>Un lugar para presentar el escudo familiar, sus elementos y su significado.</p></div><div class="arrow">Conocer el escudo →</div></a>
+        <a class="card" href="#heraldica"><div><div class="symbol">✦</div><h3>El apellido</h3><p>Información y referencias sobre el origen y la historia del apellido.</p></div><div class="arrow">Descubrir la historia →</div></a>
+        <a class="card" href="#heraldica"><div><div class="symbol">⌂</div><h3>Herencia familiar</h3><p>Documentos, símbolos y relatos relacionados con nuestra herencia.</p></div><div class="arrow">Ver contenidos →</div></a>
       </div>
-    </section>
-
-    <section class="section" id="antepasados">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="eyebrow">Nuestras raíces</div>
-          <h2>Antepasados</h2>
-          <p>La memoria de las generaciones que nos precedieron.</p>
-        </div>
-        <div class="cards">
-          <a class="card" href="https://galache559.github.io/Antepasados/">
-            <div><div class="symbol">⌘</div><h3>Árbol genealógico</h3><p>Consulta el proyecto genealógico GALACHE que ya está en funcionamiento.</p></div>
-            <div class="arrow">Entrar en Antepasados →</div>
-          </a>
-          <a class="card" href="https://galache559.github.io/Antepasados/">
-            <div><div class="symbol">▤</div><h3>Documentos y registros</h3><p>Acceso al espacio actual de investigación y documentación familiar.</p></div>
-            <div class="arrow">Consultar registros →</div>
-          </a>
-          <a class="card" href="https://galache559.github.io/Antepasados/">
-            <div><div class="symbol">⌖</div><h3>Investigación familiar</h3><p>Seguiremos incorporando los hallazgos conforme se documenten.</p></div>
-            <div class="arrow">Continuar la búsqueda →</div>
-          </a>
-        </div>
+    </div></section>
+    <section class="section" id="antepasados"><div class="wrap">
+      <div class="section-head"><div class="eyebrow">Nuestras raíces</div><h2>Antepasados</h2><p>La memoria de las generaciones que nos precedieron.</p></div>
+      <div class="cards">
+        <a class="card" href="https://galache559.github.io/Antepasados/"><div><div class="symbol">⌘</div><h3>Árbol genealógico</h3><p>Consulta el proyecto genealógico GALACHE que ya está en funcionamiento.</p></div><div class="arrow">Entrar en Antepasados →</div></a>
+        <a class="card" href="https://galache559.github.io/Antepasados/"><div><div class="symbol">▤</div><h3>Documentos y registros</h3><p>Acceso al espacio actual de investigación y documentación familiar.</p></div><div class="arrow">Consultar registros →</div></a>
+        <a class="card" href="https://galache559.github.io/Antepasados/"><div><div class="symbol">⌖</div><h3>Investigación familiar</h3><p>Seguiremos incorporando los hallazgos conforme se documenten.</p></div><div class="arrow">Continuar la búsqueda →</div></a>
       </div>
-    </section>
-
-    <section class="section" id="galeria">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="eyebrow">Imágenes y recuerdos</div>
-          <h2>Galería</h2>
-          <p>Personas, lugares y trabajos que forman parte de nuestra vida.</p>
-        </div>
-        <div class="gallery-links">
-          <a href="#mi-vida">Mi Vida</a>
-          <a href="#mi-familia">Mi Familia</a>
-          <a href="#manualidades">Mis Manualidades</a>
-        </div>
-        <div class="cards" style="margin-top:18px">
-          <div class="card" id="mi-vida"><div><div class="symbol">◉</div><h3>Mi Vida</h3><p>Fotografías y vídeos de lugares importantes y momentos vividos.</p></div></div>
-          <div class="card" id="mi-familia"><div><div class="symbol">♡</div><h3>Mi Familia</h3><p>Imágenes de familiares acompañadas de sus historias y recuerdos.</p></div></div>
-          <div class="card" id="manualidades"><div><div class="symbol">✧</div><h3>Mis Manualidades</h3><p>Trabajos terminados, como el Faro Galache, el pacharán y futuras creaciones.</p></div></div>
-        </div>
+    </div></section>
+    <section class="section" id="galeria"><div class="wrap">
+      <div class="section-head"><div class="eyebrow">Imágenes y recuerdos</div><h2>Galería</h2><p>Personas, lugares y trabajos que forman parte de nuestra vida.</p></div>
+      <div class="gallery-links"><a href="#mi-vida">Mi Vida</a><a href="#mi-familia">Mi Familia</a><a href="#manualidades">Mis Manualidades</a></div>
+      <div class="cards" style="margin-top:18px">
+        <div class="card" id="mi-vida"><div><div class="symbol">◉</div><h3>Mi Vida</h3><p>Fotografías y vídeos de lugares importantes y momentos vividos.</p></div></div>
+        <div class="card" id="mi-familia"><div><div class="symbol">♡</div><h3>Mi Familia</h3><p>Imágenes de familiares acompañadas de sus historias y recuerdos.</p></div></div>
+        <div class="card" id="manualidades"><div><div class="symbol">✧</div><h3>Mis Manualidades</h3><p>Trabajos terminados, como el Faro Galache, el pacharán y futuras creaciones.</p></div></div>
       </div>
-    </section>
+    </div></section>
   </main>
-
-  <footer>
-    <div class="wrap">GALACHE · Un legado de historia y recuerdos</div>
-  </footer>
+  <footer><div class="wrap">GALACHE · Un legado de historia y recuerdos</div></footer>
 </body>
 </html>
