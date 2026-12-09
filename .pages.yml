@@ -1,0 +1,58 @@
+ content:
+  - name: mi_vida
+    label: Mi Vida
+    type: file
+    path: contenido/mi-vida.json
+    fields:
+      - name: titulo
+        label: Título
+        type: string
+      - name: descripcion
+        label: Descripción
+        type: text
+      - name: recuerdos
+        label: Recuerdos
+        type: object
+        list: true
+        fields:
+          - name: titulo
+            label: Título
+            type: string
+          - name: descripcion
+            label: Descripción
+            type: text
+          - name: imagen
+            label: Imagen
+            type: string
+          - name: fecha
+            label: Fecha
+            type: string
+
+  - name: mi_familia
+    label: Mi Familia
+    type: file
+    path: contenido/mi-familia.json
+    fields:
+      - name: titulo
+        label: Título
+        type: string
+      - name: descripcion
+        label: Descripción
+        type: text
+      - name: familiares
+        label: Familiares
+        type: object
+        list: true
+        fields:
+          - name: nombre
+            label: Nombre
+            type: string
+          - name: parentesco
+            label: Parentesco
+            type: string
+          - name: descripcion
+            label: Descripción
+            type: text
+          - name: imagen
+            label: Imagen
+            type: string
