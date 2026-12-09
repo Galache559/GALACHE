@@ -8,25 +8,41 @@
   <style>
     :root{
       --ink:#25342e; --muted:#69766f; --paper:#f8f7f2; --green:#345d49;
-      --gold:#b99a5b; --line:#e4e0d4; --white:#fff;
+      --gold:#b99a5b; --line:#e4e0d4; --white:#fff; --navy:#102d50;
     }
     *{box-sizing:border-box}
     html{scroll-behavior:smooth}
     body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,"Times New Roman",serif}
     a{color:inherit}
+    .cover{
+      min-height: min(900px, 100vh);
+      min-height: max(680px, 100svh);
+      position:relative; display:flex; flex-direction:column;
+      background:linear-gradient(180deg,rgba(8,28,51,.10),rgba(8,28,51,.02) 28%,rgba(255,255,255,.02)),
+                 url("portada.jpg") center center/cover no-repeat;
+      isolation:isolate;
+    }
+    .topbar{
+      width:100%; min-height:78px; display:flex; align-items:center; justify-content:center;
+      padding:14px 24px; background:rgba(9,35,65,.97);
+      border-top:3px solid var(--gold); border-bottom:2px solid var(--gold);
+      box-shadow:0 4px 18px rgba(0,0,0,.18);
+    }
+    nav{display:flex;justify-content:center;align-items:center;gap:clamp(28px,6vw,82px);font-family:Arial,sans-serif}
+    nav a{color:#fff;text-decoration:none;font-size:.95rem;letter-spacing:.07em;padding:8px 2px;transition:color .2s}
+    nav a:hover,nav a:focus{color:#e4c985}
+    .cover-title{
+      flex:1; display:flex; align-items:center; justify-content:center; text-align:center;
+      padding:40px 20px 70px;
+    }
+    h1{
+      margin:0; color:#102d50; font-size:clamp(3.8rem,10vw,8.5rem);
+      line-height:1; letter-spacing:.075em; font-weight:700;
+      text-shadow:0 2px 0 #e7d29c, 0 5px 16px rgba(255,255,255,.72);
+    }
     .wrap{width:min(1120px,calc(100% - 40px));margin:auto}
-    header{padding:38px 0 0;text-align:center}
-    .crest{width:116px;height:132px;margin:0 auto 15px;display:block}
-    h1{font-size:clamp(2.6rem,6vw,4.4rem);letter-spacing:.13em;font-weight:500;margin:0;color:var(--green)}
-    .subtitle{font-family:Arial,sans-serif;text-transform:uppercase;letter-spacing:.23em;font-size:.72rem;color:var(--muted);margin:12px 0 28px}
-    nav{display:flex;justify-content:center;gap:clamp(20px,5vw,62px);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:17px 10px;font-family:Arial,sans-serif}
-    nav a{text-decoration:none;font-size:.9rem;letter-spacing:.04em}
-    nav a:hover{color:var(--gold)}
-    .hero{padding:76px 0 68px;text-align:center}
-    .eyebrow{font-family:Arial,sans-serif;text-transform:uppercase;letter-spacing:.22em;color:var(--gold);font-size:.72rem}
-    .hero h2{font-size:clamp(2rem,4vw,3.2rem);font-weight:400;line-height:1.2;max-width:760px;margin:18px auto}
-    .hero p{font-family:Arial,sans-serif;color:var(--muted);line-height:1.8;max-width:640px;margin:0 auto}
     .section{padding:58px 0;border-top:1px solid var(--line)}
+    .eyebrow{font-family:Arial,sans-serif;text-transform:uppercase;letter-spacing:.22em;color:var(--gold);font-size:.72rem}
     .section-head{text-align:center;margin-bottom:32px}
     .section-head h2{font-size:2rem;font-weight:400;margin:8px 0}
     .section-head p{font-family:Arial,sans-serif;color:var(--muted);font-size:.92rem}
@@ -42,49 +58,33 @@
     .gallery-links a:hover{background:#e8e1d1}
     footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;font-family:Arial,sans-serif;color:var(--muted);font-size:.8rem}
     @media(max-width:720px){
+      .cover{min-height: min(760px, 100svh); background-position:center center}
+      .topbar{min-height:66px;padding:10px 8px}
+      nav{width:100%;gap:0;justify-content:space-around}
+      nav a{font-size:.78rem;letter-spacing:.02em;padding:10px 5px}
+      .cover-title{padding:30px 12px 50px}
+      h1{font-size:clamp(3.1rem,13vw,5.2rem);letter-spacing:.045em}
       .wrap{width:min(100% - 28px,560px)}
-      header{padding-top:26px}
-      .crest{width:94px;height:108px}
-      nav{gap:0;justify-content:space-around;padding:15px 2px}
-      nav a{font-size:.78rem}
-      .hero{padding:54px 0}
       .cards,.gallery-links{grid-template-columns:1fr}
       .card{min-height:190px}
     }
   </style>
 </head>
 <body>
-  <header class="wrap">
-    <!-- Emblema provisional: sustituiremos este dibujo por el escudo familiar limpio, sin pergamino. -->
-    <svg class="crest" viewBox="0 0 120 138" role="img" aria-label="Emblema provisional de GALACHE">
-      <path d="M12 12H108V76Q108 111 60 130Q12 111 12 76Z" fill="#fff" stroke="#b99a5b" stroke-width="2.5"/>
-      <path d="M20 20H100V75Q100 103 60 121Q20 103 20 75Z" fill="#f3f0e5" stroke="#345d49" stroke-width="1.5"/>
-      <path d="M20 78Q40 67 60 78T100 78V75Q100 103 60 121Q20 103 20 75Z" fill="#78916e"/>
-      <g fill="#e7dfc7" stroke="#345d49" stroke-width="1.7">
-        <path d="M31 49V32H48V49Z M28 32L39.5 22L51 32Z"/>
-        <path d="M51 49V27H69V49Z M48 27L60 16L72 27Z"/>
-        <path d="M72 49V32H89V49Z M69 32L80.5 22L92 32Z"/>
-      </g>
-      <path d="M29 51H91V57H29Z" fill="#345d49"/>
-      <path d="M37 9Q60 -2 83 9L75 15H45Z" fill="#b99a5b"/>
-      <path d="M42 8Q28 0 24 7Q34 7 42 13 M78 8Q92 0 96 7Q86 7 78 13" fill="#345d49"/>
-    </svg>
-    <h1>GALACHE</h1>
-    <div class="subtitle">Historia · Familia · Raíces</div>
-    <nav aria-label="Navegación principal">
-      <a href="#heraldica">Heráldica</a>
-      <a href="#antepasados">Antepasados</a>
-      <a href="#galeria">Galería</a>
-    </nav>
-  </header>
+  <section class="cover" aria-label="Portada GALACHE">
+    <header class="topbar">
+      <nav aria-label="Navegación principal">
+        <a href="#heraldica">Heráldica</a>
+        <a href="#antepasados">Antepasados</a>
+        <a href="#galeria">Galería</a>
+      </nav>
+    </header>
+    <div class="cover-title">
+      <h1>GALACHE</h1>
+    </div>
+  </section>
 
   <main>
-    <section class="hero wrap">
-      <div class="eyebrow">Bienvenidos</div>
-      <h2>Una historia familiar que merece ser conservada</h2>
-      <p>Un espacio para reunir nuestras raíces, recordar a quienes nos precedieron y compartir los lugares, las personas y los trabajos que forman parte de nuestra historia.</p>
-    </section>
-
     <section class="section" id="heraldica">
       <div class="wrap">
         <div class="section-head">
