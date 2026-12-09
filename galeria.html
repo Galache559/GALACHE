@@ -13,34 +13,40 @@ html{scroll-behavior:smooth}
 body{margin:0;min-width:320px;background:var(--paper);color:var(--ink);font-family:Georgia,"Times New Roman",serif}
 a{color:inherit}
 .topbar{position:sticky;top:0;z-index:5;min-height:66px;display:flex;align-items:center;justify-content:center;padding:10px 20px;background:var(--navy);border-top:3px solid var(--gold);border-bottom:2px solid var(--gold);box-shadow:0 4px 18px rgba(0,0,0,.12)}
-nav{display:flex;align-items:center;justify-content:center;gap:clamp(22px,5vw,68px);font: .92rem Arial,sans-serif}
+nav{display:flex;align-items:center;justify-content:center;gap:clamp(22px,5vw,68px);font:.92rem Arial,sans-serif}
 nav a{color:white;text-decoration:none;letter-spacing:.05em;padding:10px 4px}
 nav a:hover,nav a:focus,nav a.active{color:#e4c985}
 nav a.active{border-bottom:1px solid var(--gold)}
 .hero{text-align:center;padding:66px 20px 54px;background:radial-gradient(ellipse at center,#fff 0%,var(--paper) 72%);border-bottom:1px solid var(--line)}
-.eyebrow{font: .72rem Arial,sans-serif;text-transform:uppercase;letter-spacing:.22em;color:var(--gold)}
+.eyebrow{font:.72rem Arial,sans-serif;text-transform:uppercase;letter-spacing:.22em;color:var(--gold)}
 h1{font-size:clamp(2.7rem,6vw,4.2rem);font-weight:400;color:var(--navy);margin:14px 0 12px}
 .lead{max-width:760px;margin:auto;color:var(--muted);font:1rem/1.8 Arial,sans-serif}
 .wrap{width:min(1120px,calc(100% - 40px));margin:auto}
 .section{padding:54px 0;border-bottom:1px solid var(--line);scroll-margin-top:78px}
 .section-head{text-align:center;margin-bottom:30px}
 .section-head h2{font-size:2rem;font-weight:400;color:var(--navy);margin:9px 0}
-.section-head p{font: .94rem/1.7 Arial,sans-serif;color:var(--muted);margin:0 auto;max-width:720px}
+.section-head p{font:.94rem/1.7 Arial,sans-serif;color:var(--muted);margin:0 auto;max-width:720px}
 .subnav{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:28px 0 0}
 .subnav a{padding:11px 20px;background:#eeeae0;text-decoration:none;color:var(--navy);font-size:1rem;border:1px solid #e5dfd1}
 .subnav a:hover{background:#e8e1d1;border-color:var(--gold)}
-.project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:stretch}
 .project{background:var(--white);border:1px solid var(--line);box-shadow:0 8px 28px rgba(24,38,31,.05);overflow:hidden}
-.project img{display:block;width:100%;height:520px;object-fit:contain;object-position:center;background:#f3f0e8}
+.project-photo{width:100%;min-height:330px;display:flex;align-items:center;justify-content:center;padding:18px;background:#f3f0e8}
+.project-photo>img{display:block;width:100%;height:auto;max-height:min(72vh,760px);object-fit:contain;object-position:center}
 .project-copy{padding:24px 26px 28px}
-.tag{font: .7rem Arial,sans-serif;text-transform:uppercase;letter-spacing:.16em;color:var(--gold)}
+.tag{font:.7rem Arial,sans-serif;text-transform:uppercase;letter-spacing:.16em;color:var(--gold)}
 .project h3{font-size:1.55rem;font-weight:400;color:var(--navy);margin:9px 0 12px}
-.project p{font: .93rem/1.75 Arial,sans-serif;color:var(--muted);margin:0 0 12px}
-.materials{padding-top:12px;border-top:1px solid var(--line);font: .88rem/1.7 Arial,sans-serif;color:var(--ink)}
+.project p{font:.93rem/1.75 Arial,sans-serif;color:var(--muted);margin:0 0 12px}
+.materials{padding-top:12px;border-top:1px solid var(--line);font:.88rem/1.7 Arial,sans-serif;color:var(--ink)}
 .materials strong{color:var(--navy);font-weight:600}
-.note{max-width:820px;margin:22px auto 0;padding:16px 19px;background:#f2eee4;border-left:3px solid var(--gold);font: .9rem/1.7 Arial,sans-serif;color:var(--muted)}
-.empty{max-width:760px;margin:0 auto;background:white;border:1px solid var(--line);padding:28px;text-align:center;color:var(--muted);font: .93rem/1.8 Arial,sans-serif}
-footer{padding:27px 0;text-align:center;color:var(--muted);font: .8rem Arial,sans-serif}
+.pacharan-photos{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:18px;background:#f3f0e8;align-items:center}
+.pacharan-photos figure{margin:0;min-width:0;background:#fff;border:1px solid var(--line);padding:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:250px}
+.pacharan-photos img{display:block;width:100%;height:260px;object-fit:contain;object-position:center}
+.pacharan-photos figcaption{font:.78rem/1.45 Arial,sans-serif;color:var(--muted);text-align:center;margin-top:8px}
+.qr-note{margin-top:12px;padding:12px 14px;background:#f2eee4;border-left:3px solid var(--gold);font:.88rem/1.65 Arial,sans-serif;color:var(--muted)}
+.note{max-width:820px;margin:22px auto 0;padding:16px 19px;background:#f2eee4;border-left:3px solid var(--gold);font:.9rem/1.7 Arial,sans-serif;color:var(--muted)}
+.empty{max-width:760px;margin:0 auto;background:white;border:1px solid var(--line);padding:28px;text-align:center;color:var(--muted);font:.93rem/1.8 Arial,sans-serif}
+footer{padding:27px 0;text-align:center;color:var(--muted);font:.8rem Arial,sans-serif}
 @media(max-width:720px){
  .topbar{padding:8px 5px;min-height:60px}
  nav{width:100%;gap:0;justify-content:space-around}
@@ -49,8 +55,12 @@ footer{padding:27px 0;text-align:center;color:var(--muted);font: .8rem Arial,san
  .wrap{width:min(100% - 28px,560px)}
  .section{padding:42px 0}
  .project-grid{grid-template-columns:1fr}
- .project img{height:420px}
+ .project-photo{min-height:260px;padding:12px}
+ .project-photo>img{max-height:70vh}
  .project-copy{padding:21px}
+ .pacharan-photos{grid-template-columns:1fr}
+ .pacharan-photos figure{min-height:220px}
+ .pacharan-photos img{height:300px}
 }
 </style>
 </head>
@@ -90,7 +100,9 @@ footer{padding:27px 0;text-align:center;color:var(--muted);font: .8rem Arial,san
 <div class="section-head"><div class="eyebrow">Trabajos terminados</div><h2>Mis Manualidades</h2><p>Una colección de trabajos realizados con paciencia y dedicación. En este apartado mostraremos únicamente proyectos terminados.</p></div>
 <div class="project-grid">
 <article class="project">
-<img src="faro-galache.jpg" alt="Maqueta artesanal del Faro Galache completa, desde la base hasta el farolillo">
+<div class="project-photo">
+<img src="faro-galache.jpg" alt="Faro Galache completo, desde la base hasta el farolillo superior">
+</div>
 <div class="project-copy">
 <div class="tag">Proyecto terminado</div>
 <h3>Faro Galache</h3>
@@ -98,12 +110,23 @@ footer{padding:27px 0;text-align:center;color:var(--muted);font: .8rem Arial,san
 <div class="materials"><strong>Materiales y componentes:</strong> contrachapado de 3 mm, cartón rígido fino, microrotor, cableado, luces, portapilas, interruptor, plancha transparente para ventanas y pintura acrílica. Decoración con mini flores silvestres, mini rosas en enredadera y grava pequeña y en polvo. Pegamento rápido, silicona y cola blanca.</div>
 </div>
 </article>
+
 <article class="project">
-<img src="pacharan-galache.jpg" alt="Botella de pacharán casero GALACHE, elaborado el 2 de septiembre de 2026">
+<div class="pacharan-photos">
+<figure>
+<img src="pacharan-galache.jpg" alt="Parte delantera de la botella de pacharán casero GALACHE">
+<figcaption>Etiqueta delantera · Pacharán GALACHE</figcaption>
+</figure>
+<figure>
+<img src="ETIQUETA_GENALGUACIL_COLOR_90x55_QR.png" alt="Etiqueta trasera del pacharán con imagen panorámica de Genalguacil y código QR al vídeo del pueblo">
+<figcaption>Etiqueta trasera · Genalguacil y código QR</figcaption>
+</figure>
+</div>
 <div class="project-copy">
 <div class="tag">Proyecto terminado</div>
 <h3>Pacharán casero</h3>
 <p>Pacharán casero GALACHE, elaborado artesanalmente y embotellado el 2 de septiembre de 2026. La botella lleva la etiqueta familiar con el escudo GALACHE.</p>
+<div class="qr-note">La etiqueta trasera incorpora una imagen de Genalguacil y un código QR para acceder al vídeo del pueblo. Puedes escanearlo con la cámara del móvil.</div>
 </div>
 </article>
 </div>
