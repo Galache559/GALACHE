@@ -177,9 +177,15 @@ async function cargarMiVida() {
     contenedor.innerHTML = datos.recuerdos.map(recuerdo => `
       <article class="memory-card">
         ${recuerdo.imagen ? `
-          <img src="${textoSeguro(encodeURI(recuerdo.imagen.startsWith('http') ? recuerdo.imagen : './' + recuerdo.imagen))}"
-               alt="${textoSeguro(recuerdo.titulo)}"
-               loading="lazy">
+          <img src="${textoSeguro(
+  /^https?:\/\//i.test(recuerdo.imagen.trim())
+    ? recuerdo.imagen.trim()
+    : recuerdo.imagen.trim().startsWith('/GALACHE/')
+      ? recuerdo.imagen.trim()
+      : new URL(recuerdo.imagen.trim(), document.baseURI).href
+)}"
+     alt="${textoSeguro(recuerdo.titulo)}"
+     loading="lazy">
         ` : ""}
         <div class="memory-copy">
           <h3>${textoSeguro(recuerdo.titulo)}</h3>
