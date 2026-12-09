@@ -177,7 +177,7 @@ async function cargarMiVida() {
     contenedor.innerHTML = datos.recuerdos.map(recuerdo => `
       <article class="memory-card">
         ${recuerdo.imagen ? `
-          <img src="${textoSeguro(recuerdo.imagen)}"
+          <img src="${textoSeguro(encodeURI(recuerdo.imagen.startsWith('http') ? recuerdo.imagen : './' + recuerdo.imagen))}"
                alt="${textoSeguro(recuerdo.titulo)}"
                loading="lazy">
         ` : ""}
