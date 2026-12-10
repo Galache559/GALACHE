@@ -64,6 +64,7 @@ content:
           - name: imagenes_adicionales
             label: Fotografías adicionales
             type: image
+            list: true
             options:
               multiple:
                 max: 10
