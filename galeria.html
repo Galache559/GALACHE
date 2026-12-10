@@ -195,7 +195,38 @@ footer{padding:27px 0;text-align:center;color:var(--muted);font:.8rem Arial,sans
 </div></section>
 </main>
 <footer>GALACHE · Un legado de historia y recuerdos</footer>
- <script>
+
+<!-- Visor para ampliar las fotografías familiares -->
+<div id="photo-viewer" class="photo-viewer" role="dialog" aria-modal="true" aria-label="Fotografía ampliada" onclick="cerrarFotoFondo(event)">
+  <button type="button" aria-label="Cerrar fotografía" onclick="cerrarFoto()">&times;</button>
+  <img id="photo-viewer-image" src="" alt="Fotografía ampliada">
+</div>
+
+<script>
+function ampliarFoto(origen) {
+  const visor = document.getElementById("photo-viewer");
+  const imagen = document.getElementById("photo-viewer-image");
+  imagen.src = origen;
+  visor.classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+
+function cerrarFoto() {
+  const visor = document.getElementById("photo-viewer");
+  const imagen = document.getElementById("photo-viewer-image");
+  visor.classList.remove("open");
+  imagen.src = "";
+  document.body.style.overflow = "";
+}
+
+function cerrarFotoFondo(evento) {
+  if (evento.target.id === "photo-viewer") cerrarFoto();
+}
+
+document.addEventListener("keydown", function(evento) {
+  if (evento.key === "Escape") cerrarFoto();
+});
+
 function textoSeguro(valor) {
   return String(valor || "").replace(/[&<>"']/g, function(letra) {
     return {
@@ -212,6 +243,13 @@ async function cargarArchivo(ruta) {
   const respuesta = await fetch(ruta);
   if (!respuesta.ok) throw new Error("No se pudo cargar " + ruta);
   return await respuesta.json();
+}
+
+function resolverRutaFoto(ruta) {
+  const valor = String(ruta || "").trim();
+  if (/^https?:\/\//i.test(valor)) return valor;
+  if (valor.startsWith("/")) return valor;
+  return new URL(valor, document.baseURI).href;
 }
 
 async function cargarMiVida() {
@@ -231,28 +269,36 @@ async function cargarMiVida() {
     }
 
     contenedor.className = "memory-grid";
-    contenedor.innerHTML = datos.recuerdos.map(recuerdo => `
-      <article class="memory-card">
-        ${recuerdo.imagen ? `
-          <img src="${textoSeguro(
-  /^https?:\/\//i.test(recuerdo.imagen.trim())
-    ? recuerdo.imagen.trim()
-    : recuerdo.imagen.trim().startsWith('/GALACHE/')
-      ? recuerdo.imagen.trim()
-      : new URL(recuerdo.imagen.trim(), document.baseURI).href
-)}"
-     alt="${textoSeguro(recuerdo.titulo)}"
-     loading="lazy">
-        ` : ""}
-        <div class="memory-copy">
-          <h3>${textoSeguro(recuerdo.titulo)}</h3>
-          <p>${textoSeguro(recuerdo.descripcion)}</p>
-          ${recuerdo.fecha ? `
-            <div class="memory-date">${textoSeguro(recuerdo.fecha)}</div>
+    contenedor.innerHTML = datos.recuerdos.map(recuerdo => {
+      const fotos = [
+        recuerdo.imagen,
+        ...(Array.isArray(recuerdo.imagenes_adicionales)
+          ? recuerdo.imagenes_adicionales
+          : [])
+      ].filter(Boolean);
+
+      return `
+        <article class="memory-card">
+          ${fotos.length ? `
+            <div class="family-photos">
+              ${fotos.map(foto => `
+                <img src="${textoSeguro(resolverRutaFoto(foto))}"
+                     alt="${textoSeguro(recuerdo.titulo)}"
+                     loading="lazy"
+                     onclick="ampliarFoto(this.src)">
+              `).join("")}
+            </div>
           ` : ""}
-        </div>
-      </article>
-    `).join("");
+          <div class="memory-copy">
+            <h3>${textoSeguro(recuerdo.titulo)}</h3>
+            <p>${textoSeguro(recuerdo.descripcion)}</p>
+            ${recuerdo.fecha ? `
+              <div class="memory-date">${textoSeguro(recuerdo.fecha)}</div>
+            ` : ""}
+          </div>
+        </article>
+      `;
+    }).join("");
 
   } catch (error) {
     contenedor.className = "empty";
@@ -293,7 +339,7 @@ contenedor.innerHTML = datos.familiares.map(familiar => {
         <div class="family-photos">
           ${fotos.map(foto => `
             <img src="${textoSeguro(
-              new URL(foto, document.baseURI).href
+              resolverRutaFoto(foto)
             )}"
             alt="${textoSeguro(familiar.nombre)}"
             loading="lazy"
