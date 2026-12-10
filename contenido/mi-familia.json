@@ -1,3 +1,4 @@
+
 {
   "titulo": "Mi Familia",
   "descripcion": "Personas queridas, fotografías e historias que forman parte de nuestra memoria familiar.",
@@ -6,10 +7,19 @@
       "nombre": "Violeta Galache Rubio",
       "parentesco": "Madre",
       "descripcion": "Que se puede decir de una madre, todo lo bueno del mundo. No pude disfrutar mucho de ella, por su pronto fallecimiento, a los 49 años de edad.",
-      "imagen": "/GALACHE/imagenes-familia/Madre.png",
-      "imagenes_adicionales": [
-        "/GALACHE/imagenes-familia/Madre18años.png",
-        "/GALACHE/imagenes-familia/MadreNovia.png"
+      "fotografias": [
+        {
+          "imagen": "/GALACHE/imagenes-familia/Madre.png",
+          "detalle": ""
+        },
+        {
+          "imagen": "/GALACHE/imagenes-familia/Madre18años.png",
+          "detalle": ""
+        },
+        {
+          "imagen": "/GALACHE/imagenes-familia/MadreNovia.png",
+          "detalle": ""
+        }
       ]
     }
   ]
