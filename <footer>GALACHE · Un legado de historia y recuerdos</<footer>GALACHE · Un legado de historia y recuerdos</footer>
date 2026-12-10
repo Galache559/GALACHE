@@ -278,22 +278,40 @@ async function cargarMiFamilia() {
     }
 
     contenedor.className = "memory-grid";
-    contenedor.innerHTML = datos.familiares.map(familiar => `
-      <article class="memory-card">
-        ${familiar.imagen ? `
-          <img src="${textoSeguro(familiar.imagen)}"
-               alt="${textoSeguro(familiar.nombre)}"
-               loading="lazy">
-        ` : ""}
-        <div class="memory-copy">
-          <h3>${textoSeguro(familiar.nombre)}</h3>
-          ${familiar.parentesco ? `
-            <p><strong>${textoSeguro(familiar.parentesco)}</strong></p>
-          ` : ""}
-          <p>${textoSeguro(familiar.descripcion)}</p>
+    
+contenedor.innerHTML = datos.familiares.map(familiar => {
+  const fotos = [
+    familiar.imagen,
+    ...(Array.isArray(familiar.imagenes_adicionales)
+      ? familiar.imagenes_adicionales
+      : [])
+  ].filter(Boolean);
+
+  return `
+    <article class="memory-card">
+      ${fotos.length ? `
+        <div class="family-photos">
+          ${fotos.map(foto => `
+            <img src="${textoSeguro(
+              new URL(foto, document.baseURI).href
+            )}"
+            alt="${textoSeguro(familiar.nombre)}"
+            loading="lazy"
+            onclick="ampliarFoto(this.src)">
+          `).join("")}
         </div>
-      </article>
-    `).join("");
+      ` : ""}
+      <div class="memory-copy">
+        <h3>${textoSeguro(familiar.nombre)}</h3>
+        ${familiar.parentesco ? `
+          <p><strong>${textoSeguro(familiar.parentesco)}</strong></p>
+        ` : ""}
+        <p>${textoSeguro(familiar.descripcion)}</p>
+      </div>
+    </article>
+  `;
+}).join("");
+
 
   } catch (error) {
     contenedor.className = "empty";
