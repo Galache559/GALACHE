@@ -54,5 +54,9 @@
             label: Descripción
             type: text
           - name: imagen
-            label: Imagen
+            label: Imagen principal
             type: string
+          - name: imagenes_adicionales
+            label: Fotografías adicionales
+            type: image
+            list: true
