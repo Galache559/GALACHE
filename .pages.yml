@@ -1,7 +1,16 @@
 
 media:
-  input: imagenes-familia
-  output: /GALACHE/imagenes-familia
+  - name: imagenes_vida
+    label: Fotografías de Mi Vida
+    input: .
+    output: /GALACHE
+    categories: [image]
+
+  - name: imagenes_familia
+    label: Fotografías de Mi Familia
+    input: imagenes-familia
+    output: /GALACHE/imagenes-familia
+    categories: [image]
 
 content:
   - name: mi_vida
@@ -38,6 +47,8 @@ content:
               - name: imagen
                 label: Fotografía
                 type: image
+                options:
+                  media: imagenes_vida
               - name: detalle
                 label: Fecha, recuerdo o detalle
                 type: text
@@ -76,6 +87,8 @@ content:
               - name: imagen
                 label: Fotografía
                 type: image
+                options:
+                  media: imagenes_familia
               - name: detalle
                 label: Fecha, recuerdo o detalle
                 type: text
