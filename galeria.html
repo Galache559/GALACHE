@@ -276,7 +276,7 @@ async function cargarMiVida() {
     if (datos.titulo) seccion.querySelector("h2").textContent = datos.titulo;
     if (datos.descripcion) seccion.querySelector("p").textContent = datos.descripcion;
 
-    if (!datos.recuerdos || datos.recuerdos.length === 0) {
+    if (!Array.isArray(datos.recuerdos) || datos.recuerdos.length === 0) {
       contenedor.className = "empty";
       contenedor.textContent = "Todavía no hay recuerdos añadidos.";
       return;
@@ -284,22 +284,20 @@ async function cargarMiVida() {
 
     contenedor.className = "memory-grid";
     contenedor.innerHTML = datos.recuerdos.map(recuerdo => {
-      const fotos = [
-        recuerdo.imagen,
-        ...(Array.isArray(recuerdo.imagenes_adicionales)
-          ? recuerdo.imagenes_adicionales
-          : [])
-      ].filter(Boolean);
+      const fotos = Array.isArray(recuerdo.fotografias) ? recuerdo.fotografias : [];
 
       return `
         <article class="memory-card">
           ${fotos.length ? `
             <div class="family-photos">
               ${fotos.map(foto => `
-                <img src="${textoSeguro(resolverRutaFoto(foto))}"
-                     alt="${textoSeguro(recuerdo.titulo)}"
-                     loading="lazy"
-                     onclick="ampliarFoto(this.src)">
+                <figure class="family-photo">
+                  <img src="${textoSeguro(resolverRutaFoto(foto.imagen))}"
+                       alt="${textoSeguro(recuerdo.titulo || "Fotografía de Mi Vida")}"
+                       loading="lazy"
+                       onclick="ampliarFoto(this.src)">
+                  ${foto.detalle ? `<figcaption>${textoSeguro(foto.detalle)}</figcaption>` : ""}
+                </figure>
               `).join("")}
             </div>
           ` : ""}
@@ -331,58 +329,41 @@ async function cargarMiFamilia() {
     if (datos.titulo) seccion.querySelector("h2").textContent = datos.titulo;
     if (datos.descripcion) seccion.querySelector("p").textContent = datos.descripcion;
 
-    if (!datos.familiares || datos.familiares.length === 0) {
+    if (!Array.isArray(datos.familiares) || datos.familiares.length === 0) {
       contenedor.className = "empty";
       contenedor.textContent = "Todavía no hay familiares añadidos.";
       return;
     }
 
     contenedor.className = "memory-grid";
-    
-contenedor.innerHTML = datos.familiares.map(familiar => {
-  const fotos = [
-    familiar.imagen ? {
-      ruta: familiar.imagen,
-      texto: familiar.texto_imagen || ""
-    } : null,
-    ...(Array.isArray(familiar.imagenes_adicionales)
-      ? familiar.imagenes_adicionales.map((foto, indice) => ({
-          ruta: foto,
-          texto: Array.isArray(familiar.textos_imagenes)
-            ? (familiar.textos_imagenes[indice] || "")
-            : ""
-        }))
-      : [])
-  ].filter(foto => foto && foto.ruta);
+    contenedor.innerHTML = datos.familiares.map(familiar => {
+      const fotos = Array.isArray(familiar.fotografias) ? familiar.fotografias : [];
 
-  return `
-    <article class="memory-card">
-      ${fotos.length ? `
-        <div class="family-photos">
-          ${fotos.map(foto => `
-            <figure class="family-photo">
-              <img src="${textoSeguro(
-                resolverRutaFoto(foto.ruta)
-              )}"
-              alt="${textoSeguro(familiar.nombre)}"
-              loading="lazy"
-              onclick="ampliarFoto(this.src)">
-              ${foto.texto ? `<figcaption>${textoSeguro(foto.texto)}</figcaption>` : ""}
-            </figure>
-          `).join("")}
-        </div>
-      ` : ""}
-      <div class="memory-copy">
-        <h3>${textoSeguro(familiar.nombre)}</h3>
-        ${familiar.parentesco ? `
-          <p><strong>${textoSeguro(familiar.parentesco)}</strong></p>
-        ` : ""}
-        <p>${textoSeguro(familiar.descripcion)}</p>
-      </div>
-    </article>
-  `;
-}).join("");
-
+      return `
+        <article class="memory-card">
+          ${fotos.length ? `
+            <div class="family-photos">
+              ${fotos.map(foto => `
+                <figure class="family-photo">
+                  <img src="${textoSeguro(resolverRutaFoto(foto.imagen))}"
+                       alt="${textoSeguro(familiar.nombre || "Fotografía familiar")}"
+                       loading="lazy"
+                       onclick="ampliarFoto(this.src)">
+                  ${foto.detalle ? `<figcaption>${textoSeguro(foto.detalle)}</figcaption>` : ""}
+                </figure>
+              `).join("")}
+            </div>
+          ` : ""}
+          <div class="memory-copy">
+            <h3>${textoSeguro(familiar.nombre)}</h3>
+            ${familiar.parentesco ? `
+              <p><strong>${textoSeguro(familiar.parentesco)}</strong></p>
+            ` : ""}
+            <p>${textoSeguro(familiar.descripcion)}</p>
+          </div>
+        </article>
+      `;
+    }).join("");
 
   } catch (error) {
     contenedor.className = "empty";
