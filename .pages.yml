@@ -13,7 +13,7 @@ content:
         label: Título
         type: string
       - name: descripcion
-        label: Descripción
+        label: Descripción general
         type: text
       - name: recuerdos
         label: Recuerdos
@@ -26,12 +26,21 @@ content:
           - name: descripcion
             label: Descripción
             type: text
-          - name: imagen
-            label: Imagen
-            type: string
           - name: fecha
             label: Fecha
             type: string
+          - name: fotografias
+            label: Fotografías (máximo 10)
+            type: object
+            list:
+              max: 10
+            fields:
+              - name: imagen
+                label: Fotografía
+                type: image
+              - name: detalle
+                label: Fecha, recuerdo o detalle
+                type: text
 
   - name: mi_familia
     label: Mi Familia
@@ -42,7 +51,7 @@ content:
         label: Título
         type: string
       - name: descripcion
-        label: Descripción
+        label: Descripción general
         type: text
       - name: familiares
         label: Familiares
@@ -56,30 +65,17 @@ content:
             label: Parentesco
             type: string
           - name: descripcion
-            label: Descripción
+            label: Descripción general
             type: text
-          - name: imagen
-            label: Imagen principal
-            type: image
-
-          - name: texto_imagen
-            label: Texto de la fotografía principal
-            type: text
-
-          - name: imagenes_adicionales
-            label: Fotografías adicionales
-            type: image
-            list: true
-            options:
-              multiple: true
+          - name: fotografias
+            label: Fotografías (máximo 10)
+            type: object
+            list:
               max: 10
-              unique: true
-
-          - name: textos_imagenes
-            label: Textos de las fotografías adicionales (mismo orden)
-            type: text
-            list: true
-            options:
-              multiple:
-                max: 10
-              unique: true
+            fields:
+              - name: imagen
+                label: Fotografía
+                type: image
+              - name: detalle
+                label: Fecha, recuerdo o detalle
+                type: text
