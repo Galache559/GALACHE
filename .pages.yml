@@ -1,4 +1,9 @@
- content:
+
+media:
+  input: imagenes-familia
+  output: /GALACHE/imagenes-familia
+
+content:
   - name: mi_vida
     label: Mi Vida
     type: file
@@ -59,4 +64,7 @@
           - name: imagenes_adicionales
             label: Fotografías adicionales
             type: image
-            list: true
+            options:
+              multiple:
+                max: 10
+              unique: true
