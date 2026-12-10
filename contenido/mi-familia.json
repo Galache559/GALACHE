@@ -1,4 +1,3 @@
-
 {
   "titulo": "Mi Familia",
   "descripcion": "Personas queridas, fotografías e historias que forman parte de nuestra memoria familiar.",
@@ -10,15 +9,13 @@
       "fotografias": [
         {
           "imagen": "/GALACHE/imagenes-familia/Madre.png",
-          "detalle": ""
+          "detalle": "Ultima fotografia"
         },
         {
-          "imagen": "/GALACHE/imagenes-familia/Madre18años.png",
-          "detalle": ""
+          "imagen": "/GALACHE/imagenes-familia/Madre18años.png"
         },
         {
-          "imagen": "/GALACHE/imagenes-familia/MadreNovia.png",
-          "detalle": ""
+          "imagen": "/GALACHE/imagenes-familia/MadreNovia.png"
         }
       ]
     }
