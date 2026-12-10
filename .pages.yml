@@ -60,7 +60,7 @@ content:
             type: text
           - name: imagen
             label: Imagen principal
-            type: string
+            type: image
           - name: imagenes_adicionales
             label: Fotografías adicionales
             type: image
