@@ -79,7 +79,13 @@ footer{padding:27px 0;text-align:center;color:var(--muted);font:.8rem Arial,sans
   background: #f3f0e8;
 }
 
+.family-photo {
+  min-width: 0;
+  margin: 0;
+}
+
 .family-photos img {
+  display: block;
   width: 100%;
   height: 190px;
   object-fit: contain;
@@ -87,6 +93,14 @@ footer{padding:27px 0;text-align:center;color:var(--muted);font:.8rem Arial,sans
   cursor: zoom-in;
   border: 1px solid var(--line);
   transition: transform .2s ease;
+}
+
+.family-photo figcaption {
+  padding: 7px 4px 2px;
+  color: var(--muted);
+  font: .78rem/1.45 Arial, sans-serif;
+  text-align: center;
+  overflow-wrap: anywhere;
 }
 
 .family-photos img:hover {
@@ -327,23 +341,34 @@ async function cargarMiFamilia() {
     
 contenedor.innerHTML = datos.familiares.map(familiar => {
   const fotos = [
-    familiar.imagen,
+    familiar.imagen ? {
+      ruta: familiar.imagen,
+      texto: familiar.texto_imagen || ""
+    } : null,
     ...(Array.isArray(familiar.imagenes_adicionales)
-      ? familiar.imagenes_adicionales
+      ? familiar.imagenes_adicionales.map((foto, indice) => ({
+          ruta: foto,
+          texto: Array.isArray(familiar.textos_imagenes)
+            ? (familiar.textos_imagenes[indice] || "")
+            : ""
+        }))
       : [])
-  ].filter(Boolean);
+  ].filter(foto => foto && foto.ruta);
 
   return `
     <article class="memory-card">
       ${fotos.length ? `
         <div class="family-photos">
           ${fotos.map(foto => `
-            <img src="${textoSeguro(
-              resolverRutaFoto(foto)
-            )}"
-            alt="${textoSeguro(familiar.nombre)}"
-            loading="lazy"
-            onclick="ampliarFoto(this.src)">
+            <figure class="family-photo">
+              <img src="${textoSeguro(
+                resolverRutaFoto(foto.ruta)
+              )}"
+              alt="${textoSeguro(familiar.nombre)}"
+              loading="lazy"
+              onclick="ampliarFoto(this.src)">
+              ${foto.texto ? `<figcaption>${textoSeguro(foto.texto)}</figcaption>` : ""}
+            </figure>
           `).join("")}
         </div>
       ` : ""}
