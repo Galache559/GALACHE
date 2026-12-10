@@ -1,3 +1,4 @@
+
 {
   "titulo": "Mi Vida",
   "descripcion": "Un recorrido por los lugares, las personas y los acontecimientos que han marcado mi historia.",
@@ -5,20 +6,35 @@
     {
       "titulo": "Mi nacimiento en Estepona (Malaga)",
       "descripcion": "Nací en 1959 en el antiguo cuartel de Carabineros, y posterior Cuartel de la Guardia Civil, junto a la Torre de Baños, en la playa de Estepona.",
-      "imagen": "estepona.jpg",
-      "fecha": "12 de enero de 1959"
+      "fecha": "12 de enero de 1959",
+      "fotografias": [
+        {
+          "imagen": "estepona.jpg",
+          "detalle": ""
+        }
+      ]
     },
     {
       "titulo": "Genalguacil, un pueblo con encanto",
       "descripcion": "Un rincón especial, donde estuve viviendo con mi abuela Francisca",
-      "imagen": "genalguacil.jpg",
-      "fecha": "1967 y 1968"
+      "fecha": "1967 y 1968",
+      "fotografias": [
+        {
+          "imagen": "genalguacil.jpg",
+          "detalle": ""
+        }
+      ]
     },
     {
       "titulo": "Cañete la Real (Malaga)",
       "descripcion": "Durante 5 años estuve en este pueblo, aunque solo era en verano y vacaciones, ya que estaba interno en Ronda. Alli , mi hermana conoció a quien se convertiría en su marido José López Padilla, una excelente persona. ",
-      "imagen": "cañete.jpg",
-      "fecha": "Desde 1971 hasta 1976"
+      "fecha": "Desde 1971 hasta 1976",
+      "fotografias": [
+        {
+          "imagen": "cañete.jpg",
+          "detalle": ""
+        }
+      ]
     }
   ]
 }
