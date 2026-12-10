@@ -1,7 +1,6 @@
-
 media:
   - name: imagenes_vida
-    label: Fotografías de Mi Vida
+    label: Fotografías de Mi Vida y Mis Manualidades
     input: .
     output: /GALACHE
     categories: [image]
@@ -89,6 +88,49 @@ content:
                 type: image
                 options:
                   media: imagenes_familia
+              - name: detalle
+                label: Fecha, recuerdo o detalle
+                type: text
+
+  - name: manualidades
+    label: Mis Manualidades
+    type: file
+    path: contenido/manualidades.json
+    fields:
+      - name: titulo
+        label: Título
+        type: string
+      - name: descripcion
+        label: Descripción general
+        type: text
+      - name: trabajos
+        label: Trabajos realizados
+        type: object
+        list: true
+        fields:
+          - name: titulo
+            label: Nombre del trabajo
+            type: string
+          - name: estado
+            label: Estado
+            type: string
+          - name: descripcion
+            label: Descripción
+            type: text
+          - name: materiales
+            label: Materiales y componentes
+            type: text
+          - name: fotografias
+            label: Fotografías (máximo 10)
+            type: object
+            list:
+              max: 10
+            fields:
+              - name: imagen
+                label: Fotografía
+                type: image
+                options:
+                  media: imagenes_vida
               - name: detalle
                 label: Fecha, recuerdo o detalle
                 type: text
