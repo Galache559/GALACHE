@@ -31,11 +31,6 @@ h1{font-size:clamp(2.7rem,6vw,4.2rem);font-weight:400;color:var(--navy);margin:1
 .subnav a:hover{background:#e8e1d1;border-color:var(--gold)}
 .project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
 .project{background:var(--white);border:1px solid var(--line);box-shadow:0 8px 28px rgba(24,38,31,.05);overflow:hidden}
-.project>img{display:block;width:100%;height:520px;object-fit:contain;object-position:center;background:#f3f0e8}
-.project-images{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:12px;background:#f3f0e8}
-.project-images figure{margin:0;min-width:0}
-.project-images img{display:block;width:100%;height:300px;object-fit:contain;object-position:center;background:#fff}
-.project-images figcaption{text-align:center;padding:8px 4px 2px;font:.78rem/1.4 Arial,sans-serif;color:var(--muted)}
 .project-copy{padding:24px 26px 28px}
 .tag{font:.7rem Arial,sans-serif;text-transform:uppercase;letter-spacing:.16em;color:var(--gold)}
 .project h3{font-size:1.55rem;font-weight:400;color:var(--navy);margin:9px 0 12px}
@@ -61,8 +56,6 @@ footer{padding:27px 0;text-align:center;color:var(--muted);font:.8rem Arial,sans
  .wrap{width:min(100% - 28px,560px)}
  .section{padding:42px 0}
  .project-grid{grid-template-columns:1fr}
- .project>img{height:420px}
- .project-images img{height:230px}
  .project-copy{padding:21px}
 }
 @media(max-width:420px){
@@ -176,35 +169,7 @@ footer{padding:27px 0;text-align:center;color:var(--muted);font:.8rem Arial,sans
 
 <section class="section" id="manualidades"><div class="wrap">
 <div class="section-head"><div class="eyebrow">Trabajos terminados</div><h2>Mis Manualidades</h2><p>Una colección de trabajos realizados con paciencia y dedicación. En este apartado mostraremos únicamente proyectos terminados.</p></div>
-<div class="project-grid">
-<article class="project">
-<img src="faro-galache.jpg" alt="Maqueta artesanal del Faro Galache completa, desde la base hasta el farolillo">
-<div class="project-copy">
-<div class="tag">Proyecto terminado</div>
-<h3>Faro Galache</h3>
-<p>Faro artesanal realizado a mano, con torre de franjas azules y blancas, farolillo superior giratorio y sistema de iluminación. El conjunto está terminado y funcionando.</p>
-<div class="materials"><strong>Materiales y componentes:</strong> contrachapado de 3 mm, cartón rígido fino, microrotor, cableado, luces, portapilas, interruptor, plancha transparente para ventanas y pintura acrílica. Decoración con mini flores silvestres, mini rosas en enredadera y grava pequeña y en polvo. Pegamento rápido, silicona y cola blanca.</div>
-</div>
-</article>
-
-<article class="project">
-<div class="project-images">
-<figure>
-<img src="pacharan-galache.jpg" alt="Parte delantera de la botella de pacharán casero GALACHE">
-<figcaption>Etiqueta delantera</figcaption>
-</figure>
-<figure>
-<img src="etiqueta_trasera_genalguacil.png" alt="Etiqueta trasera del pacharán con imagen de Genalguacil y código QR">
-<figcaption>Etiqueta trasera: Genalguacil y código QR del vídeo del pueblo</figcaption>
-</figure>
-</div>
-<div class="project-copy">
-<div class="tag">Proyecto terminado</div>
-<h3>Pacharán casero</h3>
-<p>Pacharán casero GALACHE, elaborado artesanalmente y embotellado el 2 de septiembre de 2026. La botella lleva una etiqueta familiar con el escudo GALACHE en la parte delantera y, en la trasera, una imagen de Genalguacil con un código QR para acceder al vídeo del pueblo.</p>
-</div>
-</article>
-</div>
+<div id="trabajos-manualidades" class="empty">Cargando trabajos...</div>
 <div class="note">La maqueta del Chalet Galache se incorporará aquí cuando esté terminada, respetando la idea de mostrar en esta sección solo trabajos finalizados.</div>
 </div></section>
 </main>
@@ -372,8 +337,54 @@ async function cargarMiFamilia() {
   }
 }
 
+async function cargarManualidades() {
+  const contenedor = document.getElementById("trabajos-manualidades");
+  try {
+    const datos = await cargarArchivo("contenido/manualidades.json");
+    const seccion = document.querySelector("#manualidades .section-head");
+    if (datos.titulo) seccion.querySelector("h2").textContent = datos.titulo;
+    if (datos.descripcion) seccion.querySelector("p").textContent = datos.descripcion;
+    if (!Array.isArray(datos.trabajos) || datos.trabajos.length === 0) {
+      contenedor.className = "empty";
+      contenedor.textContent = "Todavía no hay trabajos añadidos.";
+      return;
+    }
+    contenedor.className = "project-grid";
+    contenedor.innerHTML = datos.trabajos.map(trabajo => {
+      const fotos = Array.isArray(trabajo.fotografias) ? trabajo.fotografias : [];
+      return `
+        <article class="project">
+          ${fotos.length ? `
+            <div class="family-photos">
+              ${fotos.map(foto => `
+                <figure class="family-photo">
+                  <img src="${textoSeguro(resolverRutaFoto(foto.imagen))}"
+                       alt="${textoSeguro(trabajo.titulo || "Fotografía de manualidad")}" loading="lazy"
+                       onclick="ampliarFoto(this.src)">
+                  ${foto.detalle ? `<figcaption>${textoSeguro(foto.detalle)}</figcaption>` : ""}
+                </figure>
+              `).join("")}
+            </div>
+          ` : ""}
+          <div class="project-copy">
+            ${trabajo.estado ? `<div class="tag">${textoSeguro(trabajo.estado)}</div>` : ""}
+            <h3>${textoSeguro(trabajo.titulo)}</h3>
+            ${trabajo.descripcion ? `<p>${textoSeguro(trabajo.descripcion)}</p>` : ""}
+            ${trabajo.materiales ? `<div class="materials"><strong>Materiales y componentes:</strong> ${textoSeguro(trabajo.materiales)}</div>` : ""}
+          </div>
+        </article>
+      `;
+    }).join("");
+  } catch (error) {
+    contenedor.className = "empty";
+    contenedor.textContent = "No se han podido cargar los trabajos de manualidades.";
+    console.error(error);
+  }
+}
+
 cargarMiVida();
 cargarMiFamilia();
+cargarManualidades();
 </script>
 </body>
 </html>
