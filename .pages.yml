@@ -62,6 +62,13 @@ content:
             label: Imagen principal
             type: image
           - name: imagenes_adicionales
+                    - name: texto_imagen
+            label: Texto de la fotografía principal
+            type: text
+          - name: textos_imagenes
+            label: Textos de las fotografías adicionales (mismo orden)
+            type: text
+            list: true
             label: Fotografías adicionales
             type: image
             list: true
