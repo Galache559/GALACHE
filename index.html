@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="GALACHE: heráldica, antepasados y galería familiar.">
   <meta name="theme-color" content="#092341">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.webmanifest">
   <title>GALACHE</title>
   <style>
     :root{
@@ -71,7 +75,6 @@
       </nav>
     </header>
   </section>
-
   <main>
     <section class="section" id="heraldica">
       <div class="wrap">
@@ -80,13 +83,11 @@
           <h2>Heráldica</h2>
           <p>El escudo familiar y la historia del apellido, presentados con cuidado y distinguiendo siempre los datos documentados de aquello que todavía está por investigar.</p>
         </div>
-
         <div class="section-head" style="margin-bottom:22px">
           <div class="eyebrow">Símbolo familiar</div>
           <h2 style="font-size:1.7rem">El escudo GALACHE</h2>
           <p>Conservamos la representación completa, incluidos el yelmo, el penacho y los ornamentos exteriores.</p>
         </div>
-
         <article class="crest-panel">
           <div class="crest-image-wrap">
             <img class="crest-image" src="escudo-galache.png" alt="Escudo completo del apellido Galache, con yelmo, penacho, ornamentos, tres torres y montes verdes">
@@ -99,21 +100,13 @@
             <div class="note">La descripción visual recoge únicamente los elementos que aparecen en la imagen. El origen, la antigüedad y el significado histórico de cada elemento quedan pendientes de investigación y documentación.</div>
           </div>
         </article>
-
         <div class="cards" style="margin-top:22px">
-          <article class="card">
-            <div><div class="symbol">✦</div><h3>El apellido</h3><p>Un espacio para reunir la historia, las referencias y los documentos relacionados con el apellido Galache.</p></div>
-          </article>
-          <article class="card">
-            <div><div class="symbol">⌂</div><h3>Herencia familiar</h3><p>Documentos, símbolos y relatos que ayuden a conservar y transmitir nuestra memoria familiar.</p></div>
-          </article>
-          <article class="card">
-            <div><div class="symbol">▤</div><h3>Investigación</h3><p>Incorporaremos nuevos datos cuando podamos respaldarlos con fuentes y referencias fiables.</p></div>
-          </article>
+          <article class="card"><div><div class="symbol">✦</div><h3>El apellido</h3><p>Un espacio para reunir la historia, las referencias y los documentos relacionados con el apellido Galache.</p></div></article>
+          <article class="card"><div><div class="symbol">⌂</div><h3>Herencia familiar</h3><p>Documentos, símbolos y relatos que ayuden a conservar y transmitir nuestra memoria familiar.</p></div></article>
+          <article class="card"><div><div class="symbol">▤</div><h3>Investigación</h3><p>Incorporaremos nuevos datos cuando podamos respaldarlos con fuentes y referencias fiables.</p></div></article>
         </div>
       </div>
     </section>
-
     <section class="section" id="antepasados"><div class="wrap">
       <div class="section-head"><div class="eyebrow">Nuestras raíces</div><h2>Antepasados</h2><p>La memoria de las generaciones que nos precedieron.</p></div>
       <div class="cards">
@@ -122,7 +115,6 @@
         <a class="card" href="https://galache559.github.io/Antepasados/"><div><div class="symbol">⌖</div><h3>Investigación familiar</h3><p>Seguiremos incorporando los hallazgos conforme se documenten.</p></div><div class="arrow">Continuar la búsqueda →</div></a>
       </div>
     </div></section>
-
     <section class="section" id="galeria"><div class="wrap">
       <div class="section-head"><div class="eyebrow">Imágenes y recuerdos</div><h2>Galería</h2><p>Personas, lugares y trabajos que forman parte de nuestra vida.</p></div>
       <div class="gallery-links"><a href="#mi-vida">Mi Vida</a><a href="#mi-familia">Mi Familia</a><a href="#manualidades">Mis Manualidades</a></div>
@@ -134,5 +126,13 @@
     </div></section>
   </main>
   <footer><div class="wrap">GALACHE · Un legado de historia y recuerdos</div></footer>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("service-worker.js")
+          .catch(error => console.error("No se pudo registrar el service worker:", error));
+      });
+    }
+  </script>
 </body>
 </html>
