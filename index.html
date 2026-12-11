@@ -2,8 +2,8 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="GALACHE: heráldica, antepasados y galería familiar.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="GALACHE: historia familiar, antepasados y recuerdos.">
   <meta name="theme-color" content="#092341">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -11,121 +11,34 @@
   <link rel="manifest" href="manifest.webmanifest">
   <title>GALACHE</title>
   <style>
-    :root{
-      --ink:#25342e; --muted:#69766f; --paper:#f8f7f2; --green:#345d49;
-      --gold:#b99a5b; --line:#e4e0d4; --white:#fff; --navy:#092341;
-    }
+    :root{--navy:#092341;--gold:#b99a5b}
     *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{margin:0;min-width:320px;background:var(--paper);color:var(--ink);font-family:Georgia,"Times New Roman",serif;overflow-x:hidden}
-    a{color:inherit}
-    .cover{position:relative;width:100%;height:100vh;height:100svh;min-height:480px;overflow:hidden;background:#092341}
-    .cover-image{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:fill}
-    .topbar{position:absolute;z-index:2;top:0;left:0;width:100%;height:9.7%;display:flex;align-items:center;justify-content:center;padding:8px 20px;background:transparent;border:0}
-    nav{display:flex;justify-content:center;align-items:center;gap:clamp(28px,6vw,82px);font-family:Arial,sans-serif}
-    nav a{color:#fff;text-decoration:none;font-size:.95rem;letter-spacing:.07em;padding:10px 4px;text-shadow:0 1px 4px rgba(0,0,0,.45);transition:color .2s}
-    nav a:hover,nav a:focus{color:#f2d78e;outline-offset:4px}
-    .wrap{width:min(1120px,calc(100% - 40px));margin:auto}
-    .section{padding:58px 0;border-top:1px solid var(--line);scroll-margin-top:18px}
-    .eyebrow{font-family:Arial,sans-serif;text-transform:uppercase;letter-spacing:.22em;color:var(--gold);font-size:.72rem}
-    .section-head{text-align:center;margin-bottom:32px}
-    .section-head h2{font-size:2rem;font-weight:400;margin:8px 0;color:var(--navy)}
-    .section-head p{font-family:Arial,sans-serif;color:var(--muted);font-size:.92rem;line-height:1.7}
-    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-    .card{background:var(--white);border:1px solid var(--line);text-decoration:none;min-height:230px;padding:30px 26px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .2s,border-color .2s}
-    .card:hover{transform:translateY(-4px);border-color:var(--gold)}
-    .symbol{font-size:2rem;color:var(--gold)}
-    .card h3{font-size:1.45rem;font-weight:400;margin:24px 0 9px;color:var(--navy)}
-    .card p{font-family:Arial,sans-serif;color:var(--muted);font-size:.9rem;line-height:1.7;margin:0}
-    .arrow{font-family:Arial,sans-serif;color:var(--green);font-size:.82rem;margin-top:24px}
-    .crest-panel{max-width:900px;margin:0 auto;background:var(--white);border:1px solid var(--line);padding:34px;display:grid;grid-template-columns:minmax(220px, .82fr) 1.18fr;gap:30px;align-items:center;box-shadow:0 12px 35px rgba(35,45,38,.05)}
-    .crest-image-wrap{display:flex;align-items:center;justify-content:center;min-height:300px;padding:12px;border:1px solid var(--line);background:#fff}
-    .crest-image{display:block;width:100%;max-width:330px;height:340px;object-fit:contain}
-    .crest-copy h3{font-size:1.55rem;font-weight:400;color:var(--navy);margin:0 0 14px}
-    .crest-copy p{font-family:Arial,sans-serif;color:var(--muted);font-size:.94rem;line-height:1.85;margin:0 0 13px}
-    .note{margin-top:18px;padding:14px 16px;border-left:3px solid var(--gold);background:#f4f0e7;font-family:Arial,sans-serif;color:#59645d;font-size:.86rem;line-height:1.65}
-    .gallery-links{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-    .gallery-links a{background:#eeeae0;padding:23px;text-decoration:none;text-align:center;font-size:1.15rem}
-    .gallery-links a:hover{background:#e8e1d1}
-    footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;font-family:Arial,sans-serif;color:var(--muted);font-size:.8rem}
-    @media(max-width:720px){
-      .cover{height:88vh;height:88svh;min-height:300px}
-      .cover-image{object-fit:contain;background:#092341}
-      .topbar{height:9.7%;padding:4px 5px}
+    html,body{width:100%;height:100%;margin:0;overflow:hidden;background:var(--navy)}
+    body{font-family:Georgia,"Times New Roman",serif}
+    .cover{position:relative;width:100%;height:100vh;height:100svh;min-height:0;overflow:hidden;background:var(--navy);display:flex;align-items:center;justify-content:center}
+    .cover-image{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain;object-position:center;background:var(--navy)}
+    .topbar{position:absolute;z-index:2;top:0;left:0;width:100%;height:10%;min-height:42px;display:flex;align-items:center;justify-content:center;padding:4px 12px;background:transparent}
+    nav{display:flex;justify-content:center;align-items:center;gap:clamp(20px,5vw,76px);font-family:Arial,sans-serif}
+    nav a{color:#fff;text-decoration:none;font-size:clamp(.76rem,1.5vw,.98rem);letter-spacing:.045em;padding:8px 5px;text-shadow:0 1px 5px rgba(0,0,0,.8);white-space:nowrap}
+    nav a:hover,nav a:focus{color:#f2d78e;outline:1px solid var(--gold);outline-offset:3px}
+    @media(max-width:600px){
+      .topbar{height:11%;min-height:40px;padding:2px 4px}
       nav{width:100%;gap:0;justify-content:space-around}
-      nav a{font-size:clamp(.68rem,2.7vw,.82rem);letter-spacing:0;padding:8px 3px}
-      .wrap{width:min(100% - 28px,560px)}
-      .cards,.gallery-links{grid-template-columns:1fr}
-      .card{min-height:190px}
-      .section{padding:42px 0}
-      .crest-panel{grid-template-columns:1fr;padding:20px;gap:22px}
-      .crest-image-wrap{min-height:240px}
-      .crest-image{height:290px;max-width:270px}
+      nav a{font-size:clamp(.68rem,3.1vw,.84rem);letter-spacing:0;padding:7px 3px}
     }
   </style>
 </head>
 <body>
-  <section class="cover" aria-label="Portada GALACHE">
-    <img class="cover-image" src="portada.jpg" alt="Collage de Estepona, Cañete la Real, Genalguacil, Ronda y Málaga con el apellido GALACHE">
+  <main class="cover" aria-label="Portada principal de GALACHE">
+    <img class="cover-image" src="portada.jpg" alt="Composición de lugares vinculados a GALACHE: Estepona, Genalguacil, Ronda, Cañete la Real y Málaga, con el apellido GALACHE">
     <header class="topbar">
       <nav aria-label="Navegación principal">
         <a href="heraldica.html">Heráldica</a>
-        <a href="#antepasados">Antepasados</a>
+        <a href="https://galache559.github.io/Antepasados/">Antepasados</a>
         <a href="galeria.html">Galería</a>
       </nav>
     </header>
-  </section>
-  <main>
-    <section class="section" id="heraldica">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="eyebrow">Nuestros símbolos</div>
-          <h2>Heráldica</h2>
-          <p>El escudo familiar y la historia del apellido, presentados con cuidado y distinguiendo siempre los datos documentados de aquello que todavía está por investigar.</p>
-        </div>
-        <div class="section-head" style="margin-bottom:22px">
-          <div class="eyebrow">Símbolo familiar</div>
-          <h2 style="font-size:1.7rem">El escudo GALACHE</h2>
-          <p>Conservamos la representación completa, incluidos el yelmo, el penacho y los ornamentos exteriores.</p>
-        </div>
-        <article class="crest-panel">
-          <div class="crest-image-wrap">
-            <img class="crest-image" src="escudo-galache.png" alt="Escudo completo del apellido Galache, con yelmo, penacho, ornamentos, tres torres y montes verdes">
-          </div>
-          <div class="crest-copy">
-            <h3>Un símbolo que conservamos</h3>
-            <p>La composición muestra un escudo de campo rojo en el que destacan tres torres de piedra, situadas sobre unos montes verdes.</p>
-            <p>Sobre el escudo aparece un yelmo con un penacho de plumas de distintos colores. A ambos lados se despliegan los ornamentos exteriores, y en la parte inferior una filacteria recoge el apellido Galache.</p>
-            <p>La imagen se presenta completa, respetando tanto el escudo propiamente dicho como los elementos ornamentales que forman parte de esta representación.</p>
-            <div class="note">La descripción visual recoge únicamente los elementos que aparecen en la imagen. El origen, la antigüedad y el significado histórico de cada elemento quedan pendientes de investigación y documentación.</div>
-          </div>
-        </article>
-        <div class="cards" style="margin-top:22px">
-          <article class="card"><div><div class="symbol">✦</div><h3>El apellido</h3><p>Un espacio para reunir la historia, las referencias y los documentos relacionados con el apellido Galache.</p></div></article>
-          <article class="card"><div><div class="symbol">⌂</div><h3>Herencia familiar</h3><p>Documentos, símbolos y relatos que ayuden a conservar y transmitir nuestra memoria familiar.</p></div></article>
-          <article class="card"><div><div class="symbol">▤</div><h3>Investigación</h3><p>Incorporaremos nuevos datos cuando podamos respaldarlos con fuentes y referencias fiables.</p></div></article>
-        </div>
-      </div>
-    </section>
-    <section class="section" id="antepasados"><div class="wrap">
-      <div class="section-head"><div class="eyebrow">Nuestras raíces</div><h2>Antepasados</h2><p>La memoria de las generaciones que nos precedieron.</p></div>
-      <div class="cards">
-        <a class="card" href="https://galache559.github.io/Antepasados/"><div><div class="symbol">⌘</div><h3>Árbol genealógico</h3><p>Consulta el proyecto genealógico GALACHE que ya está en funcionamiento.</p></div><div class="arrow">Entrar en Antepasados →</div></a>
-        <a class="card" href="https://galache559.github.io/Antepasados/"><div><div class="symbol">▤</div><h3>Documentos y registros</h3><p>Acceso al espacio actual de investigación y documentación familiar.</p></div><div class="arrow">Consultar registros →</div></a>
-        <a class="card" href="https://galache559.github.io/Antepasados/"><div><div class="symbol">⌖</div><h3>Investigación familiar</h3><p>Seguiremos incorporando los hallazgos conforme se documenten.</p></div><div class="arrow">Continuar la búsqueda →</div></a>
-      </div>
-    </div></section>
-    <section class="section" id="galeria"><div class="wrap">
-      <div class="section-head"><div class="eyebrow">Imágenes y recuerdos</div><h2>Galería</h2><p>Personas, lugares y trabajos que forman parte de nuestra vida.</p></div>
-      <div class="gallery-links"><a href="#mi-vida">Mi Vida</a><a href="#mi-familia">Mi Familia</a><a href="#manualidades">Mis Manualidades</a></div>
-      <div class="cards" style="margin-top:18px">
-        <div class="card" id="mi-vida"><div><div class="symbol">◉</div><h3>Mi Vida</h3><p>Fotografías y vídeos de lugares importantes y momentos vividos.</p></div></div>
-        <div class="card" id="mi-familia"><div><div class="symbol">♡</div><h3>Mi Familia</h3><p>Imágenes de familiares acompañadas de sus historias y recuerdos.</p></div></div>
-        <div class="card" id="manualidades"><div><div class="symbol">✧</div><h3>Mis Manualidades</h3><p>Trabajos terminados, como el Faro Galache, el pacharán y futuras creaciones.</p></div></div>
-      </div>
-    </div></section>
   </main>
-  <footer><div class="wrap">GALACHE · Un legado de historia y recuerdos</div></footer>
   <script>
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
