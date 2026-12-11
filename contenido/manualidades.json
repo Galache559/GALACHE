@@ -28,6 +28,29 @@
           "detalle": "Etiqueta trasera: Genalguacil y código QR del vídeo del pueblo"
         }
       ]
+    },
+    {
+      "titulo": "Manualidades diversas",
+      "estado": "Casitas",
+      "descripcion": "Diversas maquetas de casitas.",
+      "materiales": "Generalmente, carton piedra, carton rígido fino, madera de 3mm. Algunas llevan iluminación",
+      "fotografias": [
+        {
+          "imagen": "/GALACHE/1796996500680.jpg"
+        },
+        {
+          "imagen": "/GALACHE/1796996500639.jpg"
+        },
+        {
+          "imagen": "/GALACHE/1796996500577.jpg"
+        },
+        {
+          "imagen": "/GALACHE/1796996500462.jpg"
+        },
+        {
+          "imagen": "/GALACHE/1796996500269.jpg"
+        }
+      ]
     }
   ]
 }
