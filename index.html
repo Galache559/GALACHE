@@ -15,8 +15,10 @@
     *{box-sizing:border-box}
     html,body{width:100%;height:100%;margin:0;overflow:hidden;background:var(--navy)}
     body{font-family:Georgia,"Times New Roman",serif}
-    .cover{position:relative;width:100%;height:100vh;height:100svh;min-height:0;overflow:hidden;background:var(--navy);display:flex;align-items:center;justify-content:center}
-    .cover-image{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain;object-position:center;background:var(--navy)}
+    .cover{position:relative;isolation:isolate;width:100%;height:100vh;height:100svh;min-height:0;overflow:hidden;background:var(--navy);display:flex;align-items:center;justify-content:center}
+    /* Fondo ampliado y suavizado para ocupar los laterales sin recortar la imagen principal */
+    .cover::before{content:"";position:absolute;z-index:-1;inset:-28px;background-image:url("portada.jpg");background-position:center;background-size:cover;background-repeat:no-repeat;filter:blur(18px) brightness(.58);transform:scale(1.04)}
+    .cover-image{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain;object-position:center;background:transparent}
     .topbar{position:absolute;z-index:2;top:0;left:0;width:100%;height:10%;min-height:42px;display:flex;align-items:center;justify-content:center;padding:4px 12px;background:transparent}
     nav{display:flex;justify-content:center;align-items:center;gap:clamp(20px,5vw,76px);font-family:Arial,sans-serif}
     nav a{color:#fff;text-decoration:none;font-size:clamp(.76rem,1.5vw,.98rem);letter-spacing:.045em;padding:8px 5px;text-shadow:0 1px 5px rgba(0,0,0,.8);white-space:nowrap}
