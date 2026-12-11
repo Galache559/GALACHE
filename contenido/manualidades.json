@@ -9,8 +9,8 @@
       "materiales": "contrachapado de 3 mm, cartón rígido fino, microrotor, cableado, luces, portapilas, interruptor, plancha transparente para ventanas y pintura acrílica. Decoración con mini flores silvestres, mini rosas en enredadera y grava pequeña y en polvo. Pegamento rápido, silicona y cola blanca.",
       "fotografias": [
         {
-          "imagen": "faro-galache.jpg",
-          "detalle": ""
+          "imagen": "/GALACHE/faro-galache.jpg",
+          "detalle": "11/12/2026. Regalo para Violeta"
         }
       ]
     },
@@ -18,14 +18,13 @@
       "titulo": "Pacharán casero",
       "estado": "Proyecto terminado",
       "descripcion": "Pacharán casero GALACHE, elaborado artesanalmente y embotellado el 2 de septiembre de 2026. La botella lleva una etiqueta familiar con el escudo GALACHE en la parte delantera y, en la trasera, una imagen de Genalguacil con un código QR para acceder al vídeo del pueblo.",
-      "materiales": "",
       "fotografias": [
         {
-          "imagen": "pacharan-galache.jpg",
+          "imagen": "/GALACHE/pacharan-galache.jpg",
           "detalle": "Etiqueta delantera"
         },
         {
-          "imagen": "etiqueta_trasera_genalguacil.png",
+          "imagen": "/GALACHE/etiqueta_trasera_genalguacil.png",
           "detalle": "Etiqueta trasera: Genalguacil y código QR del vídeo del pueblo"
         }
       ]
